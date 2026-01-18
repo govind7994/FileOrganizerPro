@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileFlow Pro | High Performance Organizer</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-cubes-stacked"></i>
+            FileFlow
+            <span class="badge">PRO</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="openModal()"><i class="fas fa-book-open"></i> <span>Documentation</span></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div id="uploadSection">
+            <div class="drop-zone" id="dropZone">
+                <i class="fas fa-cloud-arrow-up drop-icon"></i>
+                <div class="drop-title">Drop your files here</div>
+                <div class="drop-subtitle">
+                    Supports high-volume batches (2000+ files).<br>
+                    Images, Docs, Code, Videos & more.
+                </div>
+                <button class="btn btn-secondary" style="width: auto; margin: 20px auto 0; padding: 10px 25px;" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-folder-open"></i> Browse Files
+                </button>
+                <input type="file" id="fileInput" multiple>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                <i class="fas fa-lock"></i> 100% Client-Side. Files never leave this browser.
+            </div>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Files</span>
+                    <span class="stat-value" id="statCount">0</span>
+                    <i class="fas fa-layer-group stat-icon"></i>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Size</span>
+                    <span class="stat-value" id="statSize">0 MB</span>
+                    <i class="fas fa-hard-drive stat-icon"></i>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Folders Created</span>
+                    <span class="stat-value" id="statFolders">0</span>
+                    <i class="fas fa-folder-tree stat-icon"></i>
+                </div>
+            </div>
+
+            <div class="distribution-card">
+                <div class="section-header">
+                    <h3>Distribution Preview</h3>
+                    <span class="badge" id="typeCount">0 Types</span>
+                </div>
+                <div id="distributionBars">
+                    </div>
+            </div>
+
+            <div class="controls">
+                <div class="input-group">
+                    <i class="fas fa-pen input-icon"></i>
+                    <input type="text" id="folderName" value="Organized_Files" placeholder="Output Folder Name">
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="downloadBtn">
+                        <i class="fas fa-bolt"></i> Organize & Download
+                    </button>
+
+                    <button class="btn btn-reset" onclick="location.reload()">
+                        <i class="fas fa-rotate-right"></i> Start Over
+                    </button>
+                </div>
+            </div>
+            
+            <div id="memoryWarning" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); padding: 15px; border-radius: var(--radius); color: #fca5a5; font-size: 0.9rem; margin-top: 15px;">
+                <i class="fas fa-triangle-exclamation"></i> <b>High Memory Usage:</b> You have selected over 1.5GB of data. The browser might freeze during the ZIP creation. Please consider splitting your files into smaller batches.
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="docModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-book"></i> Documentation</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>🚀 What is FileFlow Pro?</h3>
+                <p>FileFlow Pro is a high-performance utility designed to organize massive batches of messy files (100-2000+) instantly.</p>
+
+                <h3>📖 How to Use</h3>
+                <ul>
+                    <li><b>Step 1:</b> Drag and drop unorganized files.</li>
+                    <li><b>Step 2:</b> The Dashboard will appear automatically.</li>
+                    <li><b>Step 3:</b> Click <b>"Organize & Download"</b>.</li>
+                </ul>
+
+                <h3>🗂 Supported Categories</h3>
+                <p>We automatically detect: Images, Documents, Videos, Audio, Code, and Archives.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-overlay" id="overlay">
+        <div class="progress-circle"></div>
+        <div class="progress-text" id="progressTitle">Processing...</div>
+        <div style="color: var(--text-muted); font-size: 0.9rem;" id="progressDetail">Preparing files</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
